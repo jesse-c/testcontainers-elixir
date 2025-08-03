@@ -65,15 +65,15 @@ defmodule TestcontainersElixir.MixProject do
       {:ex_aws_s3, "~> 2.0", only: [:dev, :test]},
       {:sweet_xml, "~> 0.6", only: [:dev, :test]},
       # cassandra
-      {:xandra, "~> 0.14", only: [:dev, :test]},
+      {:xandra, "~> 0.19.4", only: [:dev, :test]},
       # kafka
       {:kafka_ex, "~> 0.13", only: [:dev, :test]},
       # Zookeeper
       {:erlzk, "~> 0.6.2", only: [:dev, :test]},
       # RabbitMQ
       {:amqp, "~> 3.3", only: [:dev, :test]},
-      # NOTE: needed to compile amqp for OTP 27
-      {:rabbit_common, "~> 3.13.4", only: [:dev, :test], override: true},
+      # NOTE: needed to compile amqp for OTP 27/28 and Elixir 1.18
+      {:rabbit_common, github: "rabbitmq/rabbitmq-server", branch: "v4.1.x", subdir: "deps/rabbit_common", only: [:dev, :test], override: true},
       # EMQX
       {:tortoise311, "~> 0.12.0", only: [:dev, :test]},
       # For watching directories for file changes in mix task
