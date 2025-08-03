@@ -23,7 +23,7 @@ defmodule Testcontainers.Container do
     labels: %{},
     auto_remove: false,
     container_id: nil,
-    check_image: ~r/.*/,
+    check_image: nil,
     network_mode: nil,
     reuse: false,
     force_reuse: false,
@@ -61,7 +61,7 @@ defmodule Testcontainers.Container do
   A constructor function to make it easier to construct a container
   """
   def new(image) when is_binary(image) do
-    %__MODULE__{image: image}
+    %__MODULE__{image: image, check_image: ~r/.*/}
   end
 
   @doc """
